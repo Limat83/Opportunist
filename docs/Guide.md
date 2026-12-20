@@ -1,0 +1,151 @@
+# Opportunist player guide
+
+[Back to overview](../README.md) · [Руководство на русском](Guide.ru.md)
+
+## Features
+
+- **Any spell can be tracked.** Defaults are Sinister Strike, Riposte, and Slice and Dice. Add abilities from the settings window (`/opp` → *Add spell*) or with `/opp add <id|name>`; remove the ones you do not need.
+- **Energy bar** with a numeric readout; width and height are configurable.
+- **Slice and Dice ready highlight.** In combat, when SnD is not active, combo points are available, and energy is sufficient, the icon glows gold.
+- **Dual spec.** Each Rogue has a separate bar for each talent group, even when both builds use the same tree. The active layout loads on login and on a group switch.
+- **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Defaults** button in settings reloads the set for the current spec after confirmation. Riposte logic is disabled outside Combat.
+- **Combo points.** A separate panel with 5 or 6 round pips (based on the talent and `UnitPowerMax`), a center-out gold fill, and a small pop animation when a point is gained. It moves independently of the spell bar and poison tiles while still following the global Lock/Unlock state. Settings: show, hide when empty, size, spacing.
+- **Compact poison tiles.** Two MH/OH tiles with a poison icon, a large charge count in the bottom-right corner, and an `m:ss` timer underneath. No bars, frames, or "charges" label. Right-click opens a poison grid **above** the tile; another right-click closes it. If no off-hand weapon is equipped, the OH tile is hidden and the panel shrinks. Left-click applies the selected poison; right-click opens the bag poison grid. The craft button toggles the original profession window without custom-script prompts. At ≤ 2 minutes or ≤ 10 charges, a large on-screen message and a sound play once per low-poison episode. Thresholds and sound can be configured in the **Poisons** section of `/opp`.
+- **Grouped bar by default.** Icons move together: drag any icon and the whole bar follows, with a shared backdrop. *Move as one bar* disables this and lets each icon move individually. The energy bar is always separate.
+- **Clickable spell icons.** Left-click casts the spell through a secure action button; right-drag moves the icon (or the whole grouped bar). Other panels are moved with left-drag while unlocked.
+- **Lock / Unlock.** The HUD is locked by default. Use *Unlock elements* in `/opp`, close the window, and drag (icons use right-drag). *Lock elements* prevents accidental movement while keeping left-click casting functional.
+- **Minimap button.** Left-click to open settings, right-click to toggle **Pickpocket Haul**. Drag the button to reposition it.
+- **Pickpocket Haul.** Click the X in the top-right corner to hide the window without losing its position or statistics. An optional shortcut is available under WoW Key Bindings → AddOns → Opportunist → Toggle Pickpocket Haul. No key is assigned by default.
+- **Settings window** at `/opp`: spell list (up/down/delete), add spell (spellbook/action bar search or ID), energy, icon size, scale, labels, lock, sound, preview, reset.
+- **Icon states:** green border — usable; blue tint — not enough energy; gold — proc (Riposte after a parry); timer — buff or cooldown.
+- Riposte lights up after a parry. The SnD timer is estimated from spent combo points when the client does not expose an exact aura expiration time.
+- In `/opp` → **Behavior**, enable **Riposte only on proc (display only)** to show Riposte only during a proc. While locked, this indicator ignores clicks. Use your normal keybind to cast. To reposition it, unlock the HUD, enable **Preview** and right-drag the icon. Turn **Preview** off to hide it again. Changes during combat apply after combat.
+
+## Bag lockboxes
+
+In `/opp` → **Lockpicking map**, **Right-click bag lockboxes** is enabled by default. It runs independently of the map filter and EasyLockpick.
+
+1. Out of combat, hover over a locked box in your backpack or four equipped bags. Default bags and Bagnon are supported.
+2. When the key appears, right-click the box to cast Pick Lock. If the client cannot pass left clicks through the button, right-click the gold-bordered key in the center of the slot.
+3. Wait for the unlock to finish. Right-click again to open the box normally.
+
+You need Pick Lock and Thieves' Tools. Known lockboxes, junkboxes and locked fishing chests require a readable lock line. Red locks and requirements above your reported skill keep their normal behavior. Close merchant, trade, mail, bank and auction windows. Use an unmodified right-click. If you also use EasyLockpick, keep its modifier set to Alt, Ctrl or Shift.
+
+## Lockpicking map
+
+Open **Lockpicking map** in `/opp` to configure recording, map pins and minimap pins independently.
+
+**Skill-ups only** is on by default for zone maps, continent overviews and the minimap. With 223 skill and no bonuses, locks requiring 150, 175 and 200 remain visible. Locks requiring 110 or 225 are hidden. The filter works independently of **Skill colors**. It hides unknown requirements and shows no locations at the character's skill cap or when the skill is unavailable.
+
+Use `/opp chest all` to turn the filter off and `/opp chest train` to restore it. Personal records are preserved. A pin marks a potential spawn location even after a recent opening.
+
+- **Skill colors** uses the Rogue's current Lockpicking skill on both maps. Red means below the requirement after bonuses. Orange, yellow, green and grey indicate high, medium, low and unlikely chances of gaining a point. Light blue indicates unknown difficulty.
+- Estimated difficulty compares base skill with the opening rank. Yellow starts at +25, green at +50 and grey at +100 or skill 300. Continent pins use the hardest accessible tier or the lowest requirement if none is within reach.
+- Tooltips show your current skill. Disable **Skill colors** to restore status colors. Green then means opened, red means a low-skill attempt, gold means a manual mark and blue means a reference site.
+- Hover a zone pin to see coordinates and the requirement if available. **Shift + right-click** removes it.
+- Minimap pins pulse within 25 yards. Use the map and minimap to locate nearby chests.
+- `/opp chest` or **Mark here** records your position manually. `/opp chest count` counts locations in your zone.
+
+Locations use your Rogue's position at the attempt. Nearby records merge within about 8 yards. Pins show past discoveries and do not predict respawns. All Rogues on the account share `OpportunistChests`, which survives **Reset all**.
+
+Recognition depends on readable object, cast, error or loot source data. Use a manual mark if these are unavailable or the name is unrecognized. Name and error matching covers English and Russian. Reference for practice chest IDs — [Icy Veins](https://db.icy-veins.com/wow-forever/objects/chest/?page=8) / [Wowhead](https://www.wowhead.com/classic/object=123330/buccaneers-strongbox).
+
+Hover over a zone map or minimap pin for the chest name, required rank and estimated skill-up range when available. Ranks refer to skill before opening. For example, an attempt at 169 in the 70–169 band can raise skill to 170. Individual gains are not guaranteed.
+
+The estimate uses the [Forever rule described by Cutpurse’s Compass](https://www.curseforge.com/wow/addons/cutpurses-compass). The upper bound is the opening rank plus 99, capped at 299. Skill is also capped at five times character level. [Practice box reports vary](https://www.zockify.com/forever/rogue/lockpicking/).
+
+**Classic reference sites** shows 136 reference pins across 13 zones on the world map and minimap. Hover over the continent overview to see each zone's ranks. Open a zone and hover over a pin for coordinates and its minimum skill. For example, Badlands has both 150 and 175 locks. Pins use the Pick Lock spell icon. Personal discoveries are stored separately and take priority.
+
+Coordinates and ranks are from ClassicDB by object ID, including [179486](https://classicdb.ch/?object=179486) and [179498](https://classicdb.ch/?object=179498). The main route was cross-checked against the [Forever guide](https://wowforever.gg/en/guides/rogue-lockpicking-1-300/). Locations and ranks may differ in Forever. Training boxes aboard the ship near Ratchet and at Alther's Mill share a pin at each site.
+
+## Setting up dual spec
+
+1. Log in on your Rogue and select a talent group.
+2. Open `/opp`. Check the slot and tree above the tracked spells, then edit the bar as usual.
+3. Switch talent groups in game. A new slot starts with the preset for the detected tree. Customize the second bar and switch back to restore the first.
+
+Each slot stores the list, order, coordinates, icon size, spacing, grouping, Improved SnD and learned cooldown durations. Energy, combo points, poison preferences, Haul and global scale stay shared. Secure button changes wait until combat ends.
+
+Outside combat, click **Save preset** (`/opp save`) to keep one manual copy per character, slot and tree. **Load preset** (`/opp load`) restores that layout and Improved SnD, keeping learned cooldowns and shared settings. Overwriting or loading asks for confirmation. Switching slots automatically restores your latest edits and leaves the manual copy intact.
+
+Use `/opp profiles` to see both slots. **Defaults** restores the active starting spell list. **Reset all** clears all automatic and manual presets for this character, plus shared settings and statistics. The addon uses the talent tree as a fallback on clients without a group API. Profiles are kept in the per-character variable `OpportunistProfiles`.
+
+To display energy values above the bar fill, open `/opp` and enable **Energy → Show numbers**.
+
+## Installation
+
+1. Copy the `Opportunist` folder into `...\Interface\AddOns\`.
+2. In game, type `/opp` to open settings.
+
+Opportunist listens to `/opp` (and `/frh` as a legacy alias).
+
+## Commands
+
+```
+/opp                     open settings
+/opp move                unlock and close settings
+/opp group on|off        grouped bar / individual icons
+/opp add 5171            add a spell by ID
+/opp add slice           add a spell by name
+/opp remove 5171         remove a spell
+/opp list                list tracked spells
+/opp box                 diagnose bag lockboxes after hovering over one
+/opp chest               mark your current location
+/opp chest train         show only eligible skill-up sites
+/opp chest all           disable the skill-up filter
+/opp chest count         show chest count for this zone
+/opp save                save the active spec bar
+/opp load                restore the saved bar for this spec
+/opp profiles            show the current and saved talent groups
+/opp arrange             line icons up
+/opp resetpos            reset positions
+/opp lock | /opp unlock       lock / allow moving
+/opp energy on|off       energy bar
+/opp poison on|off       poison tiles
+/opp labels on|off       icon labels
+/opp hide on|off         hide out of combat
+/opp buffs on|off        short buff row
+/opp stolen              pickpocket totals
+/opp haul                toggle Pickpocket Haul
+/opp haul on|off         explicitly show or hide Pickpocket Haul
+/opp pocketsreset        clear remembered "no pockets" mobs
+/opp test                preview mode
+/opp probe               diagnostics
+/opp debug               combat log to chat (parries, auras, casts)
+/opp reset               confirm a full settings and statistics reset outside combat
+```
+
+## How it works on Forever
+
+Forever is a modern client with secret values and no combat log for addons, so Opportunist:
+
+- **Energy** may arrive as a secret value: it cannot be added or compared, but it can be passed to `StatusBar:SetValue` and `FontString:SetText`. The bar works; "enough energy" is determined from `C_Spell.IsSpellUsable` and its `noPower` flag, the same way the default UI does it.
+- **Auras** are looked up by spell ID (`C_UnitAuras.GetPlayerAuraBySpellID`), with a name fallback. If `expirationTime` is secret, the timer is estimated from the cast and spent combo points.
+- **Riposte** in proc-only mode needs a player parry or the Riposte activation overlay. The indicator stays hidden when the client reports that you cannot use Riposte or reach your target. The regular button also supports a time-limited fallback when the spell becomes usable.
+- The addon uses `issecretvalue` to check restricted values. Timers estimated from public events can differ from server times.
+
+Limitations:
+
+- The SnD timer is an estimate when the client does not expose the exact aura expiration.
+- Special handling (Riposte window, SnD timer from combo points) is attached to the `riposte` / `snd` keys. Other ranks or manually added IDs behave like regular spells (aura / cooldown / usability).
+
+## Add-on policy
+
+Development follows the [Blizzard UI Add-On Development Policy](https://us.forums.blizzard.com/en/wow/t/ui-add-on-development-policy/24534) and the [Blizzard EULA](https://www.blizzard.com/en-us/legal/2c72a35c-bf1b-4ae6-99ec-80624e1b429c/blizzard-end-user-license-agreement).
+
+- The addon is free and distributed as readable Lua source without ads or donation requests.
+- Spells and poisons require a player click on a secure button. If the game prompts to replace a poison, the player confirms it.
+- The addon sends no chat commands and performs no background character control. Diagnostic output stays local.
+- Restricted GUIDs are excluded from per-mob records. Available pickpocket loot still contributes to Haul totals.
+
+This is an independent project. No Blizzard approval is implied.
+
+## Diagnostics
+
+```
+/opp probe
+```
+
+Prints build/interface, spec, tracked spells with IDs, `known/usable/noPower`, cooldowns, auras, energy, combo points (`UnitPower` and `GetComboPoints`), poison state, and element positions.
+
+If something behaves unexpectedly, enable `/opp debug` and play a fight: parries, Riposte/SnD changes, and casts with combo point counts are written to chat. Run it again to disable.
