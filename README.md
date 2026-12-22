@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.16.0 Public Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.19.4 Beta</strong>
 </p>
 
-[Download Opportunist 0.16.0 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.16.0/Opportunist-0.16.0.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.16.0) · [Русский](README.ru.md)
+[Download Opportunist 0.19.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.19.4/Opportunist-0.19.4.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.19.4) · [Русский](README.ru.md)
 
 **Opportunist** keeps your Rogue’s spells, energy and combo points in view. Switch builds without rearranging your HUD, see which pockets to pick and find chests that can still improve your Lockpicking.
 
@@ -18,7 +18,7 @@
 
 Use the addon ZIP from **Releases**. GitHub’s **Code → Download ZIP** only contains the documentation and artwork.
 
-1. Download **Opportunist-0.16.0.zip** using the link above. Extract the archive to get the **Opportunist** folder.
+1. Download **Opportunist-0.19.4.zip** using the link above. Extract the archive to get the **Opportunist** folder.
 2. Place that folder in `_forever_/Interface/AddOns/`. Check that the file is at `AddOns/Opportunist/Opportunist.toc`.
 3. Start the game, enable Opportunist and type **`/opp`**. Try `/opp test` to preview the HUD. Run it again to return to live tracking.
 
@@ -39,7 +39,7 @@ Opportunist restores your last layout when you switch talent groups, even if bot
 
 Type `/opp group off` and then `/opp move`. Drag each spell with the **right mouse button** and use `/opp lock` when done.
 
-Prefer a clear screen between parries? Enable **Riposte only on proc** under **Behavior**. The indicator appears during a confirmed proc and ignores clicks while locked. Cast with your keybind. Turn on **Preview** to reposition it.
+Prefer a clear screen between parries? Enable **Riposte only on proc** under **Combat**. The indicator appears during a confirmed proc and ignores clicks while locked. Cast with your keybind. Turn on **Preview** to reposition it.
 
 <p align="center">
   <img src="docs/screenshots/split.png" alt="Riposte and a second spell beside the character, four spells below the energy bar" width="360">
@@ -59,6 +59,8 @@ Right-click a weapon tile to choose a poison from your bags. Each tile shows cha
 ## Pick Pocket and track your haul
 
 A bag above a nameplate marks a potential target. It disappears temporarily after a successful pick. Right-click the minimap icon or type `/opp haul` to compare coins, items and their value across the session, today and all time.
+
+Click **Stats** in Haul or type `/opp thief` to open **Master Thief**. Compare farming spots, review loot by creature type or NPC and browse stolen items. Use **Pick Pocket** settings for single-line **Compact Haul** and the target timer.
 
 <p align="center">
   <img src="docs/screenshots/haul.png" alt="Two Dark Iron Slavers with pocket markers and the Pickpocket Haul window" width="760">

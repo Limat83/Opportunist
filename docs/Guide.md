@@ -4,11 +4,11 @@
 
 ## Features
 
-- **Any spell can be tracked.** Defaults are Sinister Strike, Riposte, and Slice and Dice. Add abilities from the settings window (`/opp` → *Add spell*) or with `/opp add <id|name>`; remove the ones you do not need.
+- **Any spell can be tracked.** Defaults are Sinister Strike, Riposte, and Slice and Dice. Add abilities from the settings window (`/opp` → *Abilities* → *Add spell*) or with `/opp add <id|name>`; remove the ones you do not need.
 - **Energy bar** with a numeric readout; width and height are configurable.
 - **Slice and Dice ready highlight.** In combat, when SnD is not active, combo points are available, and energy is sufficient, the icon glows gold.
 - **Dual spec.** Each Rogue has a separate bar for each talent group, even when both builds use the same tree. The active layout loads on login and on a group switch.
-- **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Defaults** button in settings reloads the set for the current spec after confirmation. Riposte logic is disabled outside Combat.
+- **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Profiles → Defaults** button in settings reloads the set for the current spec after confirmation. Riposte logic is disabled outside Combat.
 - **Combo points.** A separate panel with 5 or 6 round pips (based on the talent and `UnitPowerMax`), a center-out gold fill, and a small pop animation when a point is gained. It moves independently of the spell bar and poison tiles while still following the global Lock/Unlock state. Settings: show, hide when empty, size, spacing.
 - **Compact poison tiles.** Two MH/OH tiles with a poison icon, a large charge count in the bottom-right corner, and an `m:ss` timer underneath. No bars, frames, or "charges" label. Right-click opens a poison grid **above** the tile; another right-click closes it. If no off-hand weapon is equipped, the OH tile is hidden and the panel shrinks. Left-click applies the selected poison; right-click opens the bag poison grid. The craft button toggles the original profession window without custom-script prompts. At ≤ 2 minutes or ≤ 10 charges, a large on-screen message and a sound play once per low-poison episode. Thresholds and sound can be configured in the **Poisons** section of `/opp`.
 - **Grouped bar by default.** Icons move together: drag any icon and the whole bar follows, with a shared backdrop. *Move as one bar* disables this and lets each icon move individually. The energy bar is always separate.
@@ -16,24 +16,24 @@
 - **Lock / Unlock.** The HUD is locked by default. Use *Unlock elements* in `/opp`, close the window, and drag (icons use right-drag). *Lock elements* prevents accidental movement while keeping left-click casting functional.
 - **Minimap button.** Left-click to open settings, right-click to toggle **Pickpocket Haul**. Drag the button to reposition it.
 - **Pickpocket Haul.** Click the X in the top-right corner to hide the window without losing its position or statistics. An optional shortcut is available under WoW Key Bindings → AddOns → Opportunist → Toggle Pickpocket Haul. No key is assigned by default.
-- **Settings window** at `/opp`: spell list (up/down/delete), add spell (spellbook/action bar search or ID), energy, icon size, scale, labels, lock, sound, preview, reset.
+- **Settings** open with `/opp`. Use Layout for appearance, Abilities for tracked spells, Energy & Combo for resources and Combat for Riposte, buffs and auto-attacks. Poisons, Pick Pocket and Lockpicking each have a page. Save or restore presets in Profiles. Preview and lock controls are always available.
 - **Icon states:** green border — usable; blue tint — not enough energy; gold — proc (Riposte after a parry); timer — buff or cooldown.
 - Riposte lights up after a parry. The SnD timer is estimated from spent combo points when the client does not expose an exact aura expiration time.
-- In `/opp` → **Behavior**, enable **Riposte only on proc (display only)** to show Riposte only during a proc. While locked, this indicator ignores clicks. Use your normal keybind to cast. To reposition it, unlock the HUD, enable **Preview** and right-drag the icon. Turn **Preview** off to hide it again. Changes during combat apply after combat.
+- In `/opp` → **Combat**, enable **Riposte only on proc** to show Riposte only during a proc. While locked, this indicator ignores clicks. Use your normal keybind to cast. To reposition it, unlock the HUD, enable **Preview** and right-drag the icon. Turn **Preview** off to hide it again. Changes during combat apply after combat.
 
 ## Bag lockboxes
 
-In `/opp` → **Lockpicking map**, **Right-click bag lockboxes** is enabled by default. It runs independently of the map filter and EasyLockpick.
+In `/opp` → **Lockpicking**, **Right-click bag lockboxes** is enabled by default. It runs independently of the map filter and EasyLockpick.
 
 1. Out of combat, hover over a locked box in your backpack or four equipped bags. Default bags and Bagnon are supported.
 2. When the key appears, right-click the box to cast Pick Lock. If the client cannot pass left clicks through the button, right-click the gold-bordered key in the center of the slot.
 3. Wait for the unlock to finish. Right-click again to open the box normally.
 
-You need Pick Lock and Thieves' Tools. Known lockboxes, junkboxes and locked fishing chests require a readable lock line. Red locks and requirements above your reported skill keep their normal behavior. Close merchant, trade, mail, bank and auction windows. Use an unmodified right-click. If you also use EasyLockpick, keep its modifier set to Alt, Ctrl or Shift.
+You need Pick Lock and Thieves' Tools. Known lockboxes, junkboxes and locked fishing chests require a readable lock line. When both ranks are known and your skill is too low, a red tooltip line shows your skill, the requirement and how many points you need. Right-click to see the warning on screen. Red locks and requirements above your reported skill keep their normal behavior. Close merchant, trade, mail, bank and auction windows. Use an unmodified right-click. If you also use EasyLockpick, keep its modifier set to Alt, Ctrl or Shift.
 
 ## Lockpicking map
 
-Open **Lockpicking map** in `/opp` to configure recording, map pins and minimap pins independently.
+Open **Lockpicking** in `/opp` to configure recording, map pins and minimap pins independently.
 
 **Skill-ups only** is on by default for zone maps, continent overviews and the minimap. With 223 skill and no bonuses, locks requiring 150, 175 and 200 remain visible. Locks requiring 110 or 225 are hidden. The filter works independently of **Skill colors**. It hides unknown requirements and shows no locations at the character's skill cap or when the skill is unavailable.
 
@@ -68,16 +68,21 @@ Each slot stores the list, order, coordinates, icon size, spacing, grouping, Imp
 
 Outside combat, click **Save preset** (`/opp save`) to keep one manual copy per character, slot and tree. **Load preset** (`/opp load`) restores that layout and Improved SnD, keeping learned cooldowns and shared settings. Overwriting or loading asks for confirmation. Switching slots automatically restores your latest edits and leaves the manual copy intact.
 
-Use `/opp profiles` to see both slots. **Defaults** restores the active starting spell list. **Reset all** clears all automatic and manual presets for this character, plus shared settings and statistics. The addon uses the talent tree as a fallback on clients without a group API. Profiles are kept in the per-character variable `OpportunistProfiles`.
+Use `/opp profiles` to see both slots. **Profiles → Defaults** restores the active starting spell list. **Reset all** clears all automatic and manual presets for this character, plus shared settings and statistics. The addon uses the talent tree as a fallback on clients without a group API. Profiles are kept in the per-character variable `OpportunistProfiles`.
 
-To display energy values above the bar fill, open `/opp` and enable **Energy → Show numbers**.
+To display energy values above the bar fill, open `/opp` and enable **Energy & Combo → Show numbers**.
 
 ## Installation
 
 1. Copy the `Opportunist` folder into `...\Interface\AddOns\`.
 2. In game, type `/opp` to open settings.
 
-Opportunist listens to `/opp` (and `/frh` as a legacy alias).
+Open settings with `/opp`. The legacy alias has been retired.
+
+- **Energy & Combo → Cost marker** (off by default) uses Sinister Strike, Hemorrhage or Mutilate. Click the adjacent button to cycle through tracked spells and Auto. **Manual cost** overrides the threshold. Set it to 0 to use game data. Unavailable costs hide the marker. The selection is saved with each talent slot.
+- **Combat → MH/OH swing timers** is on by default. Gold tracks the main hand and blue tracks the off hand. Each bar fills after a swing, counts down in seconds and hides when the interval ends. Speed changes may only be reflected at the next swing. Use `/opp test` for simulated 2.6 and 1.4 second cycles. Use `/opp move`, left-drag the pair together, then `/opp lock`.
+- **Layout → Show keybinds** displays compact labels on icons at least 24 pixels wide. Supports standard bars and macros that report a spell ID. S, C and A stand for Shift, Ctrl and Alt. Long bindings are hidden.
+- **Energy & Combo → Style** cycles through dots, squares and bars. **Full combo alert** changes their color at the cap. Preview with `/opp test`.
 
 ## Commands
 
@@ -101,10 +106,13 @@ Opportunist listens to `/opp` (and `/frh` as a legacy alias).
 /opp resetpos            reset positions
 /opp lock | /opp unlock       lock / allow moving
 /opp energy on|off       energy bar
+/opp swings on|off       main-hand and off-hand swing timers
 /opp poison on|off       poison tiles
 /opp labels on|off       icon labels
 /opp hide on|off         hide out of combat
+/opp imp [auto|0-3]      check Improved SnD, enable detection or set the rank manually
 /opp buffs on|off        short buff row
+/opp thief               Master Thief
 /opp stolen              pickpocket totals
 /opp haul                toggle Pickpocket Haul
 /opp haul on|off         explicitly show or hide Pickpocket Haul
@@ -128,6 +136,18 @@ Limitations:
 
 - The SnD timer is an estimate when the client does not expose the exact aura expiration.
 - Special handling (Riposte window, SnD timer from combo points) is attached to the `riposte` / `snd` keys. Other ranks or manually added IDs behave like regular spells (aura / cooldown / usability).
+
+## Improved Slice and Dice
+
+In **Combat**, **Auto Improved SnD** is on by default. Use /opp imp to see the rank and source. **Auto** uses the detected rank. **Fallback** uses **Manual rank** if talent data is unavailable. Uncheck Auto to force **Manual**. Each preset saves both settings. The rank affects the duration estimate on cast. The timer uses the actual remaining time when the client provides it.
+
+## Master Thief
+
+Click **Stats** in Haul or type `/opp thief` to open **Master Thief**. Compare farming spots, review loot by creature type or NPC and browse stolen items. Use **Pick Pocket** settings for single-line **Compact Haul** and the target timer.
+
+Hourly income includes coins and vendor prices known at loot time. It appears after one active minute. Time accrues to the last pick location and pauses after 60 seconds without another pick. **Places** highlights your highest hourly rate among areas with at least five picks and one active minute.
+
+**Target timer in Haul** estimates the selected NPC’s refill using **Restock (min)**. Actual server timing can vary. Existing totals and NPC records remain available. Place, creature type and item reports start with 0.19.0. **Clear history** clears these reports too.
 
 ## Add-on policy
 

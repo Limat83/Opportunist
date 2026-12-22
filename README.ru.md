@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.16.0 Public Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.19.4 Beta</strong>
 </p>
 
-[Скачать Opportunist 0.16.0 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.16.0/Opportunist-0.16.0.zip) · [Руководство](docs/Guide.ru.md) · [Описание релиза](https://github.com/Limat83/Opportunist/releases/tag/v0.16.0) · [English](README.md)
+[Скачать Opportunist 0.19.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.19.4/Opportunist-0.19.4.zip) · [Руководство](docs/Guide.ru.md) · [Описание релиза](https://github.com/Limat83/Opportunist/releases/tag/v0.19.4) · [English](README.md)
 
 **Opportunist** помогает разбойнику следить за способностями, энергией и сериями приёмов. При смене специализации аддон возвращает вашу раскладку, а вне боя помогает найти цели для карманных краж и сундуки для прокачки взлома.
 
@@ -18,7 +18,7 @@
 
 Для игры нужен ZIP из **Releases**. В архиве **Code → Download ZIP** лежат только материалы страницы.
 
-1. Скачайте **Opportunist-0.16.0.zip** по ссылке выше. Распакуйте архив. Внутри уже есть папка **Opportunist**.
+1. Скачайте **Opportunist-0.19.4.zip** по ссылке выше. Распакуйте архив. Внутри уже есть папка **Opportunist**.
 2. Поместите её в `_forever_/Interface/AddOns/`. Проверьте путь к файлу — `AddOns/Opportunist/Opportunist.toc`.
 3. Запустите игру, включите аддон и введите **`/opp`**. Команда `/opp test` включает предпросмотр. Повторный ввод вернёт обычный режим.
 
@@ -39,7 +39,7 @@
 
 Введите `/opp group off`, затем `/opp move`. Перетащите каждую иконку **правой кнопкой мыши** и закрепите раскладку командой `/opp lock`.
 
-Чтобы видеть Riposte только при срабатывании, включите **Riposte only on proc** в разделе **Behavior**. Закреплённый индикатор пропускает клики. Применяйте способность горячей клавишей. Для перемещения включите **Preview**.
+Чтобы видеть Riposte только при срабатывании, включите **Riposte only on proc** в разделе **Combat**. Закреплённый индикатор пропускает клики. Применяйте способность горячей клавишей. Для перемещения включите **Preview**.
 
 <p align="center">
   <img src="docs/screenshots/split.png" alt="Riposte и ещё одна иконка слева, четыре под энергией" width="360">
@@ -59,6 +59,8 @@
 ## Карманные кражи и добыча
 
 Мешочек над полосой здоровья отмечает возможную цель. После успешной кражи он на время исчезает. Нажмите ПКМ по кнопке миникарты или введите `/opp haul`, чтобы сравнить количество монет, предметов и их стоимость за сеанс, за день и за всё время.
+
+Кнопка **Stats** в Haul или команда `/opp thief` открывает **Master Thief**. Сравните доход по локациям, посмотрите добычу по типам существ и NPC или откройте список предметов. В **Pick Pocket** можно включить однострочный **Compact Haul** и настроить таймер цели.
 
 <p align="center">
   <img src="docs/screenshots/haul.png" alt="Два противника с метками и статистика краж" width="760">
