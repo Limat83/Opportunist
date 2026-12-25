@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.19.4 Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.20.4 Beta</strong>
 </p>
 
-[Download Opportunist 0.19.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.19.4/Opportunist-0.19.4.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.19.4) · [Русский](README.ru.md)
+[Download Opportunist 0.20.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.20.4/Opportunist-0.20.4.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.20.4) · [Русский](README.ru.md)
 
 **Opportunist** keeps your Rogue’s spells, energy and combo points in view. Switch builds without rearranging your HUD, see which pockets to pick and find chests that can still improve your Lockpicking.
 
@@ -18,15 +18,15 @@
 
 Use the addon ZIP from **Releases**. GitHub’s **Code → Download ZIP** only contains the documentation and artwork.
 
-1. Download **Opportunist-0.19.4.zip** using the link above. Extract the archive to get the **Opportunist** folder.
+1. Download **Opportunist-0.20.4.zip** using the link above. Extract the archive to get the **Opportunist** folder.
 2. Place that folder in `_forever_/Interface/AddOns/`. Check that the file is at `AddOns/Opportunist/Opportunist.toc`.
 3. Start the game, enable Opportunist and type **`/opp`**. Try `/opp test` to preview the HUD. Run it again to return to live tracking.
 
-**Beta coverage** · Combat and Subtlety have been played in game. The Assassination preset still needs in-game testing. Some screenshots show an earlier build.
+**Beta coverage** · Combat and Subtlety have been played in game. The Assassination preset has had a basic in-game test. Feedback on talent combinations is welcome. Some screenshots show an earlier build.
 
 ## One layout for each build
 
-Opportunist restores your last layout when you switch talent groups, even if both use the same tree. Use `/opp save` before experimenting and `/opp load` to restore that manual preset. Check both slots with `/opp profiles`.
+Opportunist remembers a separate layout for each talent tree within each slot. Switching slots or changing trees restores your last edits. Use `/opp save` before experimenting and `/opp load` to restore that manual preset. Check both slots with `/opp profiles`.
 
 <table>
 <tr>
@@ -45,9 +45,9 @@ Prefer a clear screen between parries? Enable **Riposte only on proc** under **C
   <img src="docs/screenshots/split.png" alt="Riposte and a second spell beside the character, four spells below the energy bar" width="360">
 </p>
 
-## Poisons on both weapons
+## Weapon Enhancements
 
-Right-click a weapon tile to choose a poison from your bags. Each tile shows charges and time remaining. Set alerts for either threshold. Here, Deadly Poison has **132 charges** but expires in **1:59**.
+Right-click MH or OH to choose a poison, sharpening stone or weightstone from your bags. Left-click to apply it. When both effects are active on one weapon, the stone has a separate timer below the poison. Poisons also show charges. Here, Deadly Poison has **132 charges** but expires in **1:59**.
 
 <table>
 <tr>

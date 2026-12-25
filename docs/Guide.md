@@ -8,15 +8,16 @@
 - **Energy bar** with a numeric readout; width and height are configurable.
 - **Slice and Dice ready highlight.** In combat, when SnD is not active, combo points are available, and energy is sufficient, the icon glows gold.
 - **Dual spec.** Each Rogue has a separate bar for each talent group, even when both builds use the same tree. The active layout loads on login and on a group switch.
-- **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Profiles → Defaults** button in settings reloads the set for the current spec after confirmation. Riposte logic is disabled outside Combat.
+- **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Profiles → Defaults** button in settings reloads the set for the current spec after confirmation. Riposte works in any tree when learned.
+- **Assassination.** Mutilate shows readiness and optional energy. Eviscerate shows readiness and requires combo points. Neither icon shows a cooldown sweep. Slice and Dice tracks the buff, Shank and Cold Blood show cooldowns, and Riposte joins the starting bar if learned.
 - **Combo points.** A separate panel with 5 or 6 round pips (based on the talent and `UnitPowerMax`), a center-out gold fill, and a small pop animation when a point is gained. It moves independently of the spell bar and poison tiles while still following the global Lock/Unlock state. Settings: show, hide when empty, size, spacing.
-- **Compact poison tiles.** Two MH/OH tiles with a poison icon, a large charge count in the bottom-right corner, and an `m:ss` timer underneath. No bars, frames, or "charges" label. Right-click opens a poison grid **above** the tile; another right-click closes it. If no off-hand weapon is equipped, the OH tile is hidden and the panel shrinks. Left-click applies the selected poison; right-click opens the bag poison grid. The craft button toggles the original profession window without custom-script prompts. At ≤ 2 minutes or ≤ 10 charges, a large on-screen message and a sound play once per low-poison episode. Thresholds and sound can be configured in the **Poisons** section of `/opp`.
-- **Grouped bar by default.** Icons move together: drag any icon and the whole bar follows, with a shared backdrop. *Move as one bar* disables this and lets each icon move individually. The energy bar is always separate.
+- **Weapon Enhancements.** Right-click MH or OH to toggle the picker for poisons, sharpening stones and weightstones in your bags. Left-click to apply the selected item. Confirm any replacement prompt yourself. When a weapon has both effects, the poison stays on the main tile and the stone appears below with its own timer. Each effect triggers its own warning. Only poisons show charges. OH hides when empty. Adjust warning thresholds and sound on this page. The craft button opens the Poisons profession.
+- **Combat layout.** New Combat profiles and **Profiles → Defaults** place Riposte and Slice and Dice on the left. The lower row contains Sinister Strike, Eviscerate, Shank, Blade Flurry and Adrenaline Rush when learned. Icons move independently at 42 px. Use **Line up** before enabling **Move as one bar** for a single row.
 - **Clickable spell icons.** Left-click casts the spell through a secure action button; right-drag moves the icon (or the whole grouped bar). Other panels are moved with left-drag while unlocked.
 - **Lock / Unlock.** The HUD is locked by default. Use *Unlock elements* in `/opp`, close the window, and drag (icons use right-drag). *Lock elements* prevents accidental movement while keeping left-click casting functional.
 - **Minimap button.** Left-click to open settings, right-click to toggle **Pickpocket Haul**. Drag the button to reposition it.
 - **Pickpocket Haul.** Click the X in the top-right corner to hide the window without losing its position or statistics. An optional shortcut is available under WoW Key Bindings → AddOns → Opportunist → Toggle Pickpocket Haul. No key is assigned by default.
-- **Settings** open with `/opp`. Use Layout for appearance, Abilities for tracked spells, Energy & Combo for resources and Combat for Riposte, buffs and auto-attacks. Poisons, Pick Pocket and Lockpicking each have a page. Save or restore presets in Profiles. Preview and lock controls are always available.
+- **Settings** open with `/opp`. Use Layout for appearance, Abilities for tracked spells, Energy & Combo for resources and Combat for Riposte, buffs and auto-attacks. Weapon Enhancements, Pick Pocket and Lockpicking each have a page. Save or restore presets in Profiles. Preview and lock controls are always available.
 - **Icon states:** green border — usable; blue tint — not enough energy; gold — proc (Riposte after a parry); timer — buff or cooldown.
 - Riposte lights up after a parry. The SnD timer is estimated from spent combo points when the client does not expose an exact aura expiration time.
 - In `/opp` → **Combat**, enable **Riposte only on proc** to show Riposte only during a proc. While locked, this indicator ignores clicks. Use your normal keybind to cast. To reposition it, unlock the HUD, enable **Preview** and right-drag the icon. Turn **Preview** off to hide it again. Changes during combat apply after combat.
@@ -64,7 +65,7 @@ Coordinates and ranks are from ClassicDB by object ID, including [179486](https:
 2. Open `/opp`. Check the slot and tree above the tracked spells, then edit the bar as usual.
 3. Switch talent groups in game. A new slot starts with the preset for the detected tree. Customize the second bar and switch back to restore the first.
 
-Each slot stores the list, order, coordinates, icon size, spacing, grouping, Improved SnD and learned cooldown durations. Energy, combo points, poison preferences, Haul and global scale stay shared. Secure button changes wait until combat ends.
+Changing trees within a slot restores the latest layout for that tree. A new tree starts with its manual preset if available, otherwise with learned abilities from the default preset. Each layout stores the list, order, coordinates, icon size, spacing, grouping, Improved SnD and learned cooldown durations. Energy, combo points, poison preferences, Haul and global scale stay shared. Secure button changes wait until combat ends.
 
 Outside combat, click **Save preset** (`/opp save`) to keep one manual copy per character, slot and tree. **Load preset** (`/opp load`) restores that layout and Improved SnD, keeping learned cooldowns and shared settings. Overwriting or loading asks for confirmation. Switching slots automatically restores your latest edits and leaves the manual copy intact.
 
@@ -107,7 +108,7 @@ Open settings with `/opp`. The legacy alias has been retired.
 /opp lock | /opp unlock       lock / allow moving
 /opp energy on|off       energy bar
 /opp swings on|off       main-hand and off-hand swing timers
-/opp poison on|off       poison tiles
+/opp weapons on|off      weapon panel (also /opp poison on|off)
 /opp labels on|off       icon labels
 /opp hide on|off         hide out of combat
 /opp imp [auto|0-3]      check Improved SnD, enable detection or set the rank manually
@@ -137,7 +138,19 @@ Limitations:
 - The SnD timer is an estimate when the client does not expose the exact aura expiration.
 - Special handling (Riposte window, SnD timer from combo points) is attached to the `riposte` / `snd` keys. Other ranks or manually added IDs behave like regular spells (aura / cooldown / usability).
 
+## Death Mark
+
+**Combat → Death Mark timer** shows the time to detonation on the tracked icon. The countdown uses your target debuff when available or six seconds from a successful cast. Changing targets clears the cast timer. The icon resumes its normal cooldown display when the mark ends.
+
 ## Improved Slice and Dice
+
+In **Combat**, enable **Hide SnD out of combat** to hide just the main Slice and Dice icon between fights. Preview still shows it. Stationary gold sparks indicate that Riposte or Slice and Dice is ready. Once Slice and Dice is active, blue arcs travel around the icon.
+
+**Combat → SnD glow min CP** sets the minimum combo points for the gold Slice and Dice ready glow (1–5, default 1). Profiles and presets save this value. The active buff timer is unaffected.
+
+With **Venom** learned, the short-buff row shows a six-second timer after a successful Shank. The timer follows the active buff when its expiration is available.
+
+In **Combat**, turn off **SnD in short buffs** to remove Slice and Dice from the short-buff row only. **SnD electric glow** controls the animation on both icons. The arcs turn orange and speed up in the last five seconds. Turn the effect off to keep a steady border and countdown.
 
 In **Combat**, **Auto Improved SnD** is on by default. Use /opp imp to see the rank and source. **Auto** uses the detected rank. **Fallback** uses **Manual rank** if talent data is unavailable. Uncheck Auto to force **Manual**. Each preset saves both settings. The rank affects the duration estimate on cast. The timer uses the actual remaining time when the client provides it.
 
