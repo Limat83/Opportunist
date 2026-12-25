@@ -35,6 +35,20 @@ Opportunist remembers a separate layout for each talent tree within each slot. S
 </tr>
 </table>
 
+### Assassination HUD
+
+The blue glow shows that **Slice and Dice** is active with 9 seconds left. The icons show your keybinds. Below them, the MH and OH bars count down to your next swing with each weapon.
+
+<p align="center">
+  <img src="docs/screenshots/assassination.png" alt="Five combo points, 70 energy, active Slice and Dice and two swing timers" width="439">
+</p>
+
+Open **/opp → Abilities** to add spells or change their order. Here, talent slot 2 is set to Assassination with five tracked abilities.
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Opportunist 0.20.4 Abilities tab showing Assassination in slot 2" width="760">
+</p>
+
 ### Put Riposte where you can see it
 
 Type `/opp group off` and then `/opp move`. Drag each spell with the **right mouse button** and use `/opp lock` when done.
@@ -88,17 +102,6 @@ Map and minimap pins combine reference sites with your own discoveries. Opportun
 <td width="50%" align="center"><img src="docs/screenshots/footlocker.png" alt="Battered Footlocker tooltip at skill 229 in the Badlands" width="450"></td>
 </tr>
 </table>
-
-<details>
-<summary><strong>See the settings and saved preset</strong></summary>
-
-Open `/opp` to change spell order, icon size and energy bar dimensions. The second talent slot here contains a saved Subtlety preset.
-
-<p align="center">
-  <img src="docs/screenshots/settings.png" alt="Subtlety preset saved in slot 2 in version 0.15.4" width="500">
-</p>
-
-</details>
 
 ## Beta feedback
 

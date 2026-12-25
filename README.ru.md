@@ -35,6 +35,20 @@
 </tr>
 </table>
 
+### Assassination на экране
+
+Голубая подсветка показывает, что **Slice and Dice** действует ещё 9 секунд. Под способностями видны таймеры автоатак правой (MH) и левой (OH) руки. На иконках обозначены назначенные клавиши.
+
+<p align="center">
+  <img src="docs/screenshots/assassination.png" alt="Пять очков серии, 70 энергии, активная мясорубка и таймеры обеих рук" width="439">
+</p>
+
+Откройте **/opp → Abilities**, чтобы добавить способность или изменить порядок иконок. Здесь во втором слоте активна ветка Assassination с пятью отслеживаемыми способностями.
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Opportunist 0.20.4, вкладка Abilities во втором слоте Assassination" width="760">
+</p>
+
 ### Вынесите Riposte ближе к персонажу
 
 Введите `/opp group off`, затем `/opp move`. Перетащите каждую иконку **правой кнопкой мыши** и закрепите раскладку командой `/opp lock`.
@@ -88,17 +102,6 @@
 <td width="50%" align="center"><img src="docs/screenshots/footlocker.png" alt="Подсказка Battered Footlocker при навыке 229 в Бесплодных землях" width="450"></td>
 </tr>
 </table>
-
-<details>
-<summary><strong>Посмотреть настройки и сохранённый пресет</strong></summary>
-
-Откройте `/opp`, чтобы поменять порядок способностей, размер иконок и ширину шкалы энергии. На снимке во втором слоте сохранён пресет Subtlety.
-
-<p align="center">
-  <img src="docs/screenshots/settings.png" alt="Сохранённый пресет Subtlety во втором слоте в версии 0.15.4" width="500">
-</p>
-
-</details>
 
 ## Обратная связь
 
