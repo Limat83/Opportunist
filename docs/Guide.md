@@ -24,6 +24,16 @@
 
 ## Bag lockboxes
 
+### Lockbox Manager
+
+Left-click the lockbox icon to toggle the manager. Right-drag it to save a new position. The icon counts all recognized lockboxes in your bags, including unlocked boxes. It hides in combat or when the count reaches zero. Toggle it under **Lockpicking → Show manager icon**.
+
+Open **Lockpicking → Lockbox Manager** or enter `/opp boxes` outside combat. Each type shows the required skill and counts of pickable, blocked, unlocked and unverified (?) boxes. Skill colors use the map's approximate training bands. Busy slots are skipped.
+
+**Pick next** attempts one lock, prioritizing potential skill gains. Wait for the cast, then click **Open next** to open one unlocked box. The next items appear below the buttons. Loot follows your game settings. Close trading windows and release modifiers. The list refreshes automatically, including delayed unlocks. **Refresh** remains available for a manual check. The manager works independently of the right-click option.
+
+### Right-click in bags
+
 In `/opp` → **Lockpicking**, **Right-click bag lockboxes** is enabled by default. It runs independently of the map filter and EasyLockpick.
 
 1. Out of combat, hover over a locked box in your backpack or four equipped bags. Default bags and Bagnon are supported.
@@ -65,9 +75,9 @@ Coordinates and ranks are from ClassicDB by object ID, including [179486](https:
 2. Open `/opp`. Check the slot and tree above the tracked spells, then edit the bar as usual.
 3. Switch talent groups in game. A new slot starts with the preset for the detected tree. Customize the second bar and switch back to restore the first.
 
-Changing trees within a slot restores the latest layout for that tree. A new tree starts with its manual preset if available, otherwise with learned abilities from the default preset. Each layout stores the list, order, coordinates, icon size, spacing, grouping, Improved SnD and learned cooldown durations. Energy, combo points, poison preferences, Haul and global scale stay shared. Secure button changes wait until combat ends.
+Changing trees within a slot restores the latest layout for that tree. A new tree starts with its manual preset if available, otherwise with learned abilities from the default preset. Each layout stores the list, order, coordinates, icon size, spacing, grouping, Improved SnD, all Glow settings and learned cooldown durations. Each slot and talent tree remembers its own finisher thresholds, SnD electric glow and Shank max efficiency. Energy, combo point, short buff, weapon enhancement and swing timer positions follow each profile and manual preset. Panel appearance, poison preferences, Haul and global scale stay shared. Secure button changes wait until combat ends.
 
-Outside combat, click **Save preset** (`/opp save`) to keep one manual copy per character, slot and tree. **Load preset** (`/opp load`) restores that layout and Improved SnD, keeping learned cooldowns and shared settings. Overwriting or loading asks for confirmation. Switching slots automatically restores your latest edits and leaves the manual copy intact.
+Outside combat, click **Save preset** (`/opp save`) to keep one manual copy per character, slot and tree. **Load preset** (`/opp load`) restores that layout, Glow settings and Improved SnD, keeping learned cooldowns and shared settings. Overwriting or loading asks for confirmation. Switching slots automatically restores your latest edits and leaves the manual copy intact.
 
 Use `/opp profiles` to see both slots. **Profiles → Defaults** restores the active starting spell list. **Reset all** clears all automatic and manual presets for this character, plus shared settings and statistics. The addon uses the talent tree as a fallback on clients without a group API. Profiles are kept in the per-character variable `OpportunistProfiles`.
 
@@ -81,6 +91,7 @@ To display energy values above the bar fill, open `/opp` and enable **Energy & C
 Open settings with `/opp`. The legacy alias has been retired.
 
 - **Energy & Combo → Cost marker** (off by default) uses Sinister Strike, Hemorrhage or Mutilate. Click the adjacent button to cycle through tracked spells and Auto. **Manual cost** overrides the threshold. Set it to 0 to use game data. Unavailable costs hide the marker. The selection is saved with each talent slot.
+- **Glow → Shank max efficiency** is off by default. Gold sparks appear when Shank is ready and the entire energy return fits after paying the attack cost. Subtlety also requires 3 or fewer combo points. Hover over the setting to check the detected Flash of Steel rank. A learned talent with an unknown rank is treated as 5/5.
 - **Combat → MH/OH swing timers** is on by default. Gold tracks the main hand and blue tracks the off hand. Each bar fills after a swing, counts down in seconds and hides when the interval ends. Speed changes may only be reflected at the next swing. Use `/opp test` for simulated 2.6 and 1.4 second cycles. Use `/opp move`, left-drag the pair together, then `/opp lock`.
 - **Layout → Show keybinds** displays compact labels on icons at least 24 pixels wide. Supports standard bars and macros that report a spell ID. S, C and A stand for Shift, Ctrl and Alt. Long bindings are hidden.
 - **Energy & Combo → Style** cycles through dots, squares and bars. **Full combo alert** changes their color at the cap. Preview with `/opp test`.
@@ -95,6 +106,7 @@ Open settings with `/opp`. The legacy alias has been retired.
 /opp add slice           add a spell by name
 /opp remove 5171         remove a spell
 /opp list                list tracked spells
+/opp boxes               open Lockbox Manager
 /opp box                 diagnose bag lockboxes after hovering over one
 /opp chest               mark your current location
 /opp chest train         show only eligible skill-up sites
@@ -108,6 +120,7 @@ Open settings with `/opp`. The legacy alias has been retired.
 /opp lock | /opp unlock       lock / allow moving
 /opp energy on|off       energy bar
 /opp swings on|off       main-hand and off-hand swing timers
+/opp supplies            stock targets and shopping list
 /opp weapons on|off      weapon panel (also /opp poison on|off)
 /opp labels on|off       icon labels
 /opp hide on|off         hide out of combat
@@ -146,15 +159,27 @@ Limitations:
 
 In **Combat**, enable **Hide SnD out of combat** to hide just the main Slice and Dice icon between fights. Preview still shows it. Stationary gold sparks indicate that Riposte or Slice and Dice is ready. Once Slice and Dice is active, blue arcs travel around the icon.
 
-**Combat → SnD glow min CP** sets the minimum combo points for the gold Slice and Dice ready glow (1–5, default 1). Profiles and presets save this value. The active buff timer is unaffected.
+Under **Glow**, enable gold highlights for individual finishers. Eviscerate, Rupture, Kidney Shot, Expose Armor and Death Mark start at 5 CP. New profiles enable Slice and Dice and Eviscerate in all specs, plus Death Mark in Subtlety. Other finishers start disabled. Profiles and presets store each setting. Select 1–5 CP for each ability and add its icon under **Abilities**. The highlight appears in combat when the ability is ready. If the game hides cooldown times, Opportunist still checks ability usability and tracks successful Kidney Shot and Death Mark casts across ranks. The icon stays visible below the threshold. Changing the threshold enables the highlight. Use `/opp glow` to check tracked finishing moves, including Rupture and Death Mark. Use `/opp evis` for Eviscerate alone.
+
+**Glow → SnD glow min CP** sets the minimum combo points for the gold Slice and Dice ready glow (1–5, default 2). Profiles and presets save this value. The active buff timer is unaffected.
 
 With **Venom** learned, the short-buff row shows a six-second timer after a successful Shank. The timer follows the active buff when its expiration is available.
 
-In **Combat**, turn off **SnD in short buffs** to remove Slice and Dice from the short-buff row only. **SnD electric glow** controls the animation on both icons. The arcs turn orange and speed up in the last five seconds. Turn the effect off to keep a steady border and countdown.
+In **Combat**, turn off **SnD in short buffs** to remove Slice and Dice from the short-buff row only. **Glow → SnD electric glow** controls the animation on both icons. The arcs turn orange and speed up in the last five seconds. Turn the effect off to keep a steady border and countdown.
 
 In **Combat**, **Auto Improved SnD** is on by default. Use /opp imp to see the rank and source. **Auto** uses the detected rank. **Fallback** uses **Manual rank** if talent data is unavailable. Uncheck Auto to force **Manual**. Each preset saves both settings. The rank affects the duration estimate on cast. The timer uses the actual remaining time when the client provides it.
 
+## Rogue Supplies
+
+1. Open **Weapon Enhancements → Rogue Supplies** or type `/opp supplies`. On **Stock**, use **+** and **−** to set each target. Hold Shift for steps of five. Zero disables tracking. Each rank has its own target shared across this character's specs.
+2. **Alerts** reports shortages in chat at login and when stock falls below a target. Restocking re-arms the alert.
+3. Use **Open Poisons** once and again after learning recipes. The addon remembers available ingredients for learned poisons. **Shopping list** combines shared ingredients and deducts bag contents. Unknown recipes leave the finished poison on the list.
+4. Click **Rogue Supplies** beside a vendor window or Shift-click the minimap icon to open the shopping list. **Need** counts individual items. **Cost** rounds up to whole bundles. **Vendor subtotal** includes only available money purchases at this vendor. When a vendor sells ingredients for a known recipe, the list favors those over the finished poison. **Buy** shows the quantity and cost for one click. It buys up to the remaining need in whole bundles, limited by vendor stock, transaction size and your money. Click again after the bag count updates if more are needed. Craft manually.
+5. **Buy all reagents** shows the price of missing poison ingredients available here across all pages. Hover to check quantities and bundle rounding. One click submits the order in vendor-sized batches. Other supplies and finished poisons are excluded. If your money is insufficient or the order changes before the click, nothing is purchased. Check the remaining list after bag updates if a purchase is interrupted.
+
 ## Master Thief
+
+Under **Pick Pocket**, set **Dungeon badges** independently of **World & raid badges**. Both inherit the previous badge setting on upgrade. Enemy nameplates must be visible.
 
 Click **Stats** in Haul or type `/opp thief` to open **Master Thief**. Compare farming spots, review loot by creature type or NPC and browse stolen items. Use **Pick Pocket** settings for single-line **Compact Haul** and the target timer.
 
@@ -182,3 +207,46 @@ This is an independent project. No Blizzard approval is implied.
 Prints build/interface, spec, tracked spells with IDs, `known/usable/noPower`, cooldowns, auras, energy, combo points (`UnitPower` and `GetComboPoints`), poison state, and element positions.
 
 If something behaves unexpectedly, enable `/opp debug` and play a fight: parries, Riposte/SnD changes, and casts with combo point counts are written to chat. Run it again to disable.
+
+## Tests
+
+`tests/run_tests.lua` contains unit tests against mocked WoW APIs (Lua + `lupa`):
+
+```bash
+python -c "import pathlib; from lupa.lua51 import LuaRuntime; LuaRuntime(unpack_returned_tuples=True).execute(pathlib.Path('Opportunist/tests/run_tests.lua').read_text(encoding='utf-8'))"
+```
+
+Run from the parent folder of `Opportunist`; the suite loads modules in TOC order. If `lupa` is not installed, point `PYTHONPATH` at a local copy.
+
+In game, verify combat transitions with `/opp hide on`, preview with `/opp test`, both poison buttons and `/opp haul`. An upgrade does not require resetting saved settings.
+
+## Files
+
+```
+Opportunist/
+  Opportunist.toc
+  Media/        — game icon and publication artwork
+  Bindings.xml  — optional Haul shortcut
+  Core.lua      — data, state, events, commands, spec presets
+  UI.lua        — spell icons, energy bar, combo points, positions
+  Options.lua   — settings window and spell picker
+  Poisons.lua   — weapon tiles, picker, warnings, craft toggle
+  MasterThief.lua — pickpocket reports and hourly income
+  Stolen.lua    — pickpocket stats, nameplate badges, Haul window
+  ChestSites.lua — reference sites and skill ranks
+  Chests.lua    — lockpicking attempts and location storage
+  Lockboxes.lua — Lockbox Manager
+  BagLocks.lua  — secure right-click bag lockpicking
+  ChestPins.lua — world map and minimap pins
+  Probe.lua     — /opp probe
+  tests/run_tests.lua
+  LICENSE
+```
+
+## Credits
+
+- API behavior on Forever was cross-checked against other addons; no third-party code was copied.
+
+## License
+
+MIT — see [LICENSE](../LICENSE).

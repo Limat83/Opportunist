@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.20.4 Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.22.9 Beta</strong>
 </p>
 
-[Download Opportunist 0.20.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.20.4/Opportunist-0.20.4.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.20.4) · [Русский](README.ru.md)
+[Download Opportunist 0.22.9 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.22.9/Opportunist-0.22.9.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.22.9) · [Русский](README.ru.md)
 
 **Opportunist** keeps your Rogue’s spells, energy and combo points in view. Switch builds without rearranging your HUD, see which pockets to pick and find chests that can still improve your Lockpicking.
 
@@ -18,11 +18,19 @@
 
 Use the addon ZIP from **Releases**. GitHub’s **Code → Download ZIP** only contains the documentation and artwork.
 
-1. Download **Opportunist-0.20.4.zip** using the link above. Extract the archive to get the **Opportunist** folder.
+1. Download **Opportunist-0.22.9.zip** using the link above. Extract the archive to get the **Opportunist** folder.
 2. Place that folder in `_forever_/Interface/AddOns/`. Check that the file is at `AddOns/Opportunist/Opportunist.toc`.
 3. Start the game, enable Opportunist and type **`/opp`**. Try `/opp test` to preview the HUD. Run it again to return to live tracking.
 
 **Beta coverage** · Combat and Subtlety have been played in game. The Assassination preset has had a basic in-game test. Feedback on talent combinations is welcome. Some screenshots show an earlier build.
+
+## Choose when your finishers light up
+
+In **Glow**, choose a threshold of 1–5 combo points for each finisher you want to highlight. Try Eviscerate at 3 points in Combat and 5 in Subtlety. Add the icons under **Abilities**. Each profile remembers your choices and panel positions.
+
+**Shank max efficiency** accounts for Flash of Steel and highlights Shank when you can use the full energy refund. Subtlety also requires 3 or fewer combo points.
+
+![Glow · Combat](docs/screenshots/glow.png)
 
 ## One layout for each build
 
@@ -34,20 +42,6 @@ Opportunist remembers a separate layout for each talent tree within each slot. S
 <td width="50%" align="center"><strong>Subtlety</strong><br><img src="docs/screenshots/subtlety.png" alt="Track your finishers alongside combo points, energy and cooldowns." width="450"><br>Track your finishers alongside combo points, energy and cooldowns.</td>
 </tr>
 </table>
-
-### Assassination HUD
-
-The blue glow shows that **Slice and Dice** is active with 9 seconds left. The icons show your keybinds. Below them, the MH and OH bars count down to your next swing with each weapon.
-
-<p align="center">
-  <img src="docs/screenshots/assassination.png" alt="Five combo points, 70 energy, active Slice and Dice and two swing timers" width="439">
-</p>
-
-Open **/opp → Abilities** to add spells or change their order. Here, talent slot 2 is set to Assassination with five tracked abilities.
-
-<p align="center">
-  <img src="docs/screenshots/settings.png" alt="Opportunist 0.20.4 Abilities tab showing Assassination in slot 2" width="760">
-</p>
 
 ### Put Riposte where you can see it
 
@@ -70,6 +64,12 @@ Right-click MH or OH to choose a poison, sharpening stone or weightstone from yo
 </tr>
 </table>
 
+## Rogue Supplies
+
+Set stock targets with **/opp supplies**. At a vendor, review the **Shopping list** total. **Buy all reagents** buys missing poison ingredients across all pages, subject to stock, funds and transaction limits. It skips finished poisons.
+
+![Rogue Supplies · Stock](docs/screenshots/supplies.png)
+
 ## Pick Pocket and track your haul
 
 A bag above a nameplate marks a potential target. It disappears temporarily after a successful pick. Right-click the minimap icon or type `/opp haul` to compare coins, items and their value across the session, today and all time.
@@ -80,6 +80,10 @@ Click **Stats** in Haul or type `/opp thief` to open **Master Thief**. Compare f
   <img src="docs/screenshots/haul.png" alt="Two Dark Iron Slavers with pocket markers and the Pickpocket Haul window" width="760">
 </p>
 
+Compare income per hour and time spent in each area under **Master Thief → Places**.
+
+![Master Thief · Places](docs/screenshots/thief.png)
+
 ## Pick locks in your bags
 
 Out of combat, hover over a locked box and **right-click the key** to cast Pick Lock. Once the cast succeeds, right-click again to open the box. Works with the default bags and Bagnon. Bring Thieves’ Tools and check the skill requirement.
@@ -87,6 +91,12 @@ Out of combat, hover over a locked box and **right-click the key** to cast Pick 
 <p align="center">
   <img src="docs/screenshots/junkbox.png" alt="Sturdy Junkbox in Bagnon with the Right-click to pick lock prompt" width="432">
 </p>
+
+### Lockbox Manager
+
+Click the box counter or type **/opp boxes**. Outside combat, **Pick next** prioritizes potential skill gains. Click **Open next** separately to open an unlocked box. The counter disappears when your bags have no recognized boxes.
+
+![Lockbox Manager](docs/screenshots/lockboxes.png)
 
 ## Find chests for your next skill point
 
@@ -102,6 +112,17 @@ Map and minimap pins combine reference sites with your own discoveries. Opportun
 <td width="50%" align="center"><img src="docs/screenshots/footlocker.png" alt="Battered Footlocker tooltip at skill 229 in the Badlands" width="450"></td>
 </tr>
 </table>
+
+<details>
+<summary><strong>See the settings and saved preset</strong></summary>
+
+Open `/opp` to change spell order, icon size and energy bar dimensions. The second talent slot here contains a saved Subtlety preset.
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Subtlety preset saved in slot 2 in version 0.15.4" width="500">
+</p>
+
+</details>
 
 ## Beta feedback
 

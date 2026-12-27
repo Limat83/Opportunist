@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.20.4 Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.22.9 Beta</strong>
 </p>
 
-[Скачать Opportunist 0.20.4 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.20.4/Opportunist-0.20.4.zip) · [Руководство](docs/Guide.ru.md) · [Описание релиза](https://github.com/Limat83/Opportunist/releases/tag/v0.20.4) · [English](README.md)
+[Скачать Opportunist 0.22.9 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.22.9/Opportunist-0.22.9.zip) · [Руководство](docs/Guide.ru.md) · [Описание релиза](https://github.com/Limat83/Opportunist/releases/tag/v0.22.9) · [English](README.md)
 
 **Opportunist** помогает разбойнику следить за способностями, энергией и сериями приёмов. При смене специализации аддон возвращает вашу раскладку, а вне боя помогает найти цели для карманных краж и сундуки для прокачки взлома.
 
@@ -18,11 +18,19 @@
 
 Для игры нужен ZIP из **Releases**. В архиве **Code → Download ZIP** лежат только материалы страницы.
 
-1. Скачайте **Opportunist-0.20.4.zip** по ссылке выше. Распакуйте архив. Внутри уже есть папка **Opportunist**.
+1. Скачайте **Opportunist-0.22.9.zip** по ссылке выше. Распакуйте архив. Внутри уже есть папка **Opportunist**.
 2. Поместите её в `_forever_/Interface/AddOns/`. Проверьте путь к файлу — `AddOns/Opportunist/Opportunist.toc`.
 3. Запустите игру, включите аддон и введите **`/opp`**. Команда `/opp test` включает предпросмотр. Повторный ввод вернёт обычный режим.
 
 **Статус беты** · Combat и Subtlety проверены в игре. Пресет Assassination прошёл базовую проверку в игре. Будем рады отзывам о разных сочетаниях талантов. Часть скриншотов сделана на предыдущих версиях.
+
+## Подсветка под ваш стиль игры
+
+В **Glow** выберите финишеры и порог от 1 до 5 КП для каждого. Например, в Combat можно подсветить Eviscerate с 3 КП, а в Subtlety оставить 5. Добавьте нужные иконки в **Abilities**. Профиль запомнит выбор и расположение панелей.
+
+**Shank max efficiency** учитывает Flash of Steel и подсвечивает Shank, когда восстановленная энергия не пропадёт. В Subtlety дополнительно нужно не больше 3 КП.
+
+![Glow · Combat](docs/screenshots/glow.png)
 
 ## Своя раскладка для каждой группы талантов
 
@@ -34,20 +42,6 @@
 <td width="50%" align="center"><strong>Subtlety</strong><br><img src="docs/screenshots/subtlety.png" alt="Рядом с завершающими приёмами видны очки серии, энергия и время восстановления способностей." width="450"><br>Рядом с завершающими приёмами видны очки серии, энергия и время восстановления способностей.</td>
 </tr>
 </table>
-
-### Assassination на экране
-
-Голубая подсветка показывает, что **Slice and Dice** действует ещё 9 секунд. Под способностями видны таймеры автоатак правой (MH) и левой (OH) руки. На иконках обозначены назначенные клавиши.
-
-<p align="center">
-  <img src="docs/screenshots/assassination.png" alt="Пять очков серии, 70 энергии, активная мясорубка и таймеры обеих рук" width="439">
-</p>
-
-Откройте **/opp → Abilities**, чтобы добавить способность или изменить порядок иконок. Здесь во втором слоте активна ветка Assassination с пятью отслеживаемыми способностями.
-
-<p align="center">
-  <img src="docs/screenshots/settings.png" alt="Opportunist 0.20.4, вкладка Abilities во втором слоте Assassination" width="760">
-</p>
 
 ### Вынесите Riposte ближе к персонажу
 
@@ -70,6 +64,12 @@
 </tr>
 </table>
 
+## Rogue Supplies
+
+Задайте запасы через **/opp supplies**. У торговца откройте **Shopping list** и проверьте сумму. **Buy all reagents** покупает недостающие реагенты для ядов со всех страниц в пределах ассортимента, доступных денег и лимитов торговца. Готовые яды в покупку не входят.
+
+![Rogue Supplies · Stock](docs/screenshots/supplies.png)
+
 ## Карманные кражи и добыча
 
 Мешочек над полосой здоровья отмечает возможную цель. После успешной кражи он на время исчезает. Нажмите ПКМ по кнопке миникарты или введите `/opp haul`, чтобы сравнить количество монет, предметов и их стоимость за сеанс, за день и за всё время.
@@ -80,6 +80,10 @@
   <img src="docs/screenshots/haul.png" alt="Два противника с метками и статистика краж" width="760">
 </p>
 
+В **Master Thief → Places** сравните доход в час и время фарма по локациям.
+
+![Master Thief · Places](docs/screenshots/thief.png)
+
 ## Взлом шкатулок в сумках
 
 Вне боя наведите курсор на запертую шкатулку и **нажмите ПКМ по ключу**. После успешного взлома нажмите ПКМ ещё раз, чтобы открыть её. Поддерживаются стандартные сумки и Bagnon. Нужны инструменты вора и достаточный навык взлома.
@@ -87,6 +91,12 @@
 <p align="center">
   <img src="docs/screenshots/junkbox.png" alt="Sturdy Junkbox в Bagnon с подсказкой для взлома по ПКМ" width="432">
 </p>
+
+### Lockbox Manager
+
+Нажмите на счётчик шкатулок или введите **/opp boxes**. Вне боя **Pick next** выбирает в первую очередь замки с шансом повысить навык. Для открытия нужна отдельная кнопка **Open next**. Когда шкатулок нет, счётчик исчезает.
+
+![Lockbox Manager](docs/screenshots/lockboxes.png)
 
 ## Где прокачать взлом
 
@@ -102,6 +112,17 @@
 <td width="50%" align="center"><img src="docs/screenshots/footlocker.png" alt="Подсказка Battered Footlocker при навыке 229 в Бесплодных землях" width="450"></td>
 </tr>
 </table>
+
+<details>
+<summary><strong>Посмотреть настройки и сохранённый пресет</strong></summary>
+
+Откройте `/opp`, чтобы поменять порядок способностей, размер иконок и ширину шкалы энергии. На снимке во втором слоте сохранён пресет Subtlety.
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Сохранённый пресет Subtlety во втором слоте в версии 0.15.4" width="500">
+</p>
+
+</details>
 
 ## Обратная связь
 
