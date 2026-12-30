@@ -2,6 +2,12 @@
 
 [Back to overview](../README.md) · [Руководство на русском](Guide.ru.md)
 
+**New in 0.24.0**
+
+Smart enhancements checks both poison and stone on each weapon. Open Effect Timers to show durations on ability icons and a separate Death Mark badge that follows the original enemy. Reset your Pickpocket Haul session without losing daily totals or history. Pick Pocket now recognizes satyrs. Russian clients automatically use the translated interface.
+
+Cyrillic spell search is case insensitive. Slash commands are the same in both languages.
+
 ## Features
 
 - **Any spell can be tracked.** Defaults are Sinister Strike, Riposte, and Slice and Dice. Add abilities from the settings window (`/opp` → *Abilities* → *Add spell*) or with `/opp add <id|name>`; remove the ones you do not need.
@@ -11,7 +17,7 @@
 - **Spec presets.** The addon detects Combat / Assassination / Subtlety and loads a starting set. The Subtlety preset uses **Garrote, Hemorrhage, Shank, Eviscerate, Rupture and Death Mark** (when learned); **Slice and Dice is not included by default** and can be added manually. The **Profiles → Defaults** button in settings reloads the set for the current spec after confirmation. Riposte works in any tree when learned.
 - **Assassination.** Mutilate shows readiness and optional energy. Eviscerate shows readiness and requires combo points. Neither icon shows a cooldown sweep. Slice and Dice tracks the buff, Shank and Cold Blood show cooldowns, and Riposte joins the starting bar if learned.
 - **Combo points.** A separate panel with 5 or 6 round pips (based on the talent and `UnitPowerMax`), a center-out gold fill, and a small pop animation when a point is gained. It moves independently of the spell bar and poison tiles while still following the global Lock/Unlock state. Settings: show, hide when empty, size, spacing.
-- **Weapon Enhancements.** Right-click MH or OH to toggle the picker for poisons, sharpening stones and weightstones in your bags. Left-click to apply the selected item. Confirm any replacement prompt yourself. When a weapon has both effects, the poison stays on the main tile and the stone appears below with its own timer. Each effect triggers its own warning. Only poisons show charges. OH hides when empty. Adjust warning thresholds and sound on this page. The craft button opens the Poisons profession.
+- **Weapon Enhancements.** Right-click MH or OH to save a poison and a sharpening stone or weightstone for that hand. Left-click to apply one enhancement at a time, poison first if both are needed. **Smart enhancements** is on by default. It uses the warning thresholds **Minutes left** for both effects and **Charges left** for poison, even with alerts off. Defaults are 2 minutes and 10 charges. Set charges to 0 to ignore them. When both effects are current, left-click does nothing. Turn off smart enhancements to alternate poison and stone on every click. Hover to see the next item. Clear removes one choice. Confirm any replacement prompt yourself. When a weapon has both effects, the poison stays on the main tile and the stone appears below with its own timer. Each effect triggers its own warning. Only poisons show charges. OH hides when empty. Adjust warning thresholds and sound on this page. The craft button opens the Poisons profession.
 - **Combat layout.** New Combat profiles and **Profiles → Defaults** place Riposte and Slice and Dice on the left. The lower row contains Sinister Strike, Eviscerate, Shank, Blade Flurry and Adrenaline Rush when learned. Icons move independently at 42 px. Use **Line up** before enabling **Move as one bar** for a single row.
 - **Clickable spell icons.** Left-click casts the spell through a secure action button; right-drag moves the icon (or the whole grouped bar). Other panels are moved with left-drag while unlocked.
 - **Lock / Unlock.** The HUD is locked by default. Use *Unlock elements* in `/opp`, close the window, and drag (icons use right-drag). *Lock elements* prevents accidental movement while keeping left-click casting functional.

@@ -3,12 +3,16 @@
 </p>
 
 <p align="center">
-  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.22.9 Beta</strong>
+  <strong>WoW Forever 1.60.1 &nbsp; · &nbsp; Rogue &nbsp; · &nbsp; 0.24.0 Beta</strong>
 </p>
 
-[Download Opportunist 0.22.9 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.22.9/Opportunist-0.22.9.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.22.9) · [Русский](README.ru.md)
+[Download Opportunist 0.24.0 ZIP](https://github.com/Limat83/Opportunist/releases/download/v0.24.0/Opportunist-0.24.0.zip) · [Player guide](docs/Guide.md) · [Release notes](https://github.com/Limat83/Opportunist/releases/tag/v0.24.0) · [Русский](README.ru.md)
 
 **Opportunist** keeps your Rogue’s spells, energy and combo points in view. Switch builds without rearranging your HUD, see which pockets to pick and find chests that can still improve your Lockpicking.
+
+**New in 0.24.0**
+
+Smart enhancements checks both poison and stone on each weapon. Open Effect Timers to show durations on ability icons and a separate Death Mark badge that follows the original enemy. Reset your Pickpocket Haul session without losing daily totals or history. Pick Pocket now recognizes satyrs. Russian clients automatically use the translated interface.
 
 <p align="center">
   <img src="docs/screenshots/stealth.png" alt="Rogue in stealth with two weapon poisons, six spells, full energy and five empty combo points" width="780">
@@ -18,7 +22,7 @@
 
 Use the addon ZIP from **Releases**. GitHub’s **Code → Download ZIP** only contains the documentation and artwork.
 
-1. Download **Opportunist-0.22.9.zip** using the link above. Extract the archive to get the **Opportunist** folder.
+1. Download **Opportunist-0.24.0.zip** using the link above. Extract the archive to get the **Opportunist** folder.
 2. Place that folder in `_forever_/Interface/AddOns/`. Check that the file is at `AddOns/Opportunist/Opportunist.toc`.
 3. Start the game, enable Opportunist and type **`/opp`**. Try `/opp test` to preview the HUD. Run it again to return to live tracking.
 
@@ -55,7 +59,7 @@ Prefer a clear screen between parries? Enable **Riposte only on proc** under **C
 
 ## Weapon Enhancements
 
-Right-click MH or OH to choose a poison, sharpening stone or weightstone from your bags. Left-click to apply it. When both effects are active on one weapon, the stone has a separate timer below the poison. Poisons also show charges. Here, Deadly Poison has **132 charges** but expires in **1:59**.
+Right-click MH or OH to save a poison and a sharpening stone or weightstone for that hand. Left-click to apply one enhancement at a time, poison first if both are needed. **Smart enhancements** is on by default. It uses the warning thresholds **Minutes left** for both effects and **Charges left** for poison, even with alerts off. Defaults are 2 minutes and 10 charges. Set charges to 0 to ignore them. When both effects are current, left-click does nothing. Turn off smart enhancements to alternate poison and stone on every click. Hover to see the next item. When both effects are active on one weapon, the stone has a separate timer below the poison. Poisons also show charges. Here, Deadly Poison has **132 charges** but expires in **1:59**.
 
 <table>
 <tr>
